@@ -21,7 +21,7 @@ jobs:
       - run: |
           cat site.zip.part* > /tmp/site.zip
           unzip -q /tmp/site.zip -d site
-          if [ -s index.html ]; then cp index.html site/index.html; fi
+          for f in *.html; do [ -s "$f" ] && cp "$f" site/; done
           test -s site/index.html && test -s site/LENS.apk
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
